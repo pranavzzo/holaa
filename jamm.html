@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Aleena ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@1&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #d63031;
+            --soft-pink: #fd79a8;
+            --cream: #fff5f5;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+        }
+
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 20px;
+            box-sizing: border-box; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+            transform: translateY(100%); opacity: 0;
+        }
+
+        .active { transform: translateY(0); opacity: 1; }
+        .past { transform: translateY(-100%); opacity: 0; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 8vw, 4.5rem); color: var(--primary-red); margin: 0; }
+        h2 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--primary-red); }
+        p { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #444; }
+
+        .typing {
+            width: 0; overflow: hidden; white-space: nowrap;
+            border-right: 3px solid var(--primary-red);
+            animation: typing 2s steps(15) forwards, blink 0.7s infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--primary-red) } }
+
+        @keyframes floatCard {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .polaroid, .coupon {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(8px);
+            animation: floatCard 4s ease-in-out infinite;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn {
+            background: var(--primary-red); color: white; border: none;
+            padding: 15px 35px; margin-top: 20px; border-radius: 50px;
+            cursor: pointer; font-size: 1rem; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(214, 48, 49, 0.3); transition: 0.3s;
+            z-index: 100;
+        }
+        .btn:hover { background: var(--soft-pink); transform: scale(1.05); }
+
+        .polaroid { padding: 10px 10px 25px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 200px; }
+        .polaroid img { width: 100%; height: 180px; object-fit: cover; border-radius: 2px; }
+        .polaroid p { font-family: 'Dancing Script'; margin: 10px 0 0 0; font-size: 1.1rem; }
+
+        .coupon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 400px; }
+        .coupon { border: 2px dashed var(--soft-pink); padding: 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
+
+        .heart-float { position: fixed; pointer-events: none; z-index: -1; animation: floatUp 4s linear forwards; }
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="perfect.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="slide active" id="slide1">
+        <h1 class="typing">Hi Aleena...</h1>
+        <p>"If this page were a hug, you’d never escape."</p>
+        <button class="btn" onclick="nextSlide(2)">Enter Our World ❤️</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h2>Kunjoooo...</h2>
+        <div style="font-size: 1.5rem; background: rgba(255,255,255,0.5); padding: 20px; border-radius: 20px;">
+            It's been <strong id="day-counter" style="color:var(--primary-red)">--</strong> days<br>
+            since April 15th, 2025.
+        </div>
+        <p>The day you started living rent-free in my head.</p>
+        <button class="btn" onclick="nextSlide(3)">Memories... ➡</button>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h2>Our Best Bits</h2>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+            <div class="polaroid">
+                <img src="\Users\prana\OneDrive\Desktop\selfie 1st_files\527903165_17848613340532030_6256465496683133679_n.jpg" alt="First Selfie">
+                <p>The First Selfie</p>
+            </div>
+            <div class="polaroid" style="transform: rotate(3deg);">
+                <img src="\Users\prana\OneDrive\Desktop\selfie 1st_files\528329911_17848816017532030_4544566333015583_n.jpg" alt="TVM Trip">
+                <p>Proof you tolerate me 🐼</p>
+            </div>
+        </div>
+        <button class="btn" onclick="nextSlide(4)">The Quiz 🤫</button>
+    </div>
+
+    <div class="slide" id="slide4">
+        <h2>The Moment...</h2>
+        <p>When did I start admiring you the most?</p>
+        <button class="btn" style="background:white; color:var(--primary-red); border:1px solid var(--soft-pink);" onclick="alert('Close, but no!')">Feb 28 (The Match)</button>
+        <button class="btn" onclick="correctQuiz()">The bus ride back from TVM</button>
+        <div id="quiz-msg" style="display:none; color:var(--primary-red); margin-top:20px; font-weight:600;">
+            Yes! That's when I knew. You're my Kinder. ❤️
+        </div>
+        <button class="btn" id="quiz-next" style="display:none;" onclick="nextSlide(5)">Keep Going</button>
+    </div>
+
+    <div class="slide" id="slide5">
+        <h2>Why I Love You</h2>
+        <ul style="list-style: none; padding: 0; line-height: 2.2; font-size: 1.1rem; text-align: left;">
+            <li>✨ The way you say my name.</li>
+            <li>✨ Your random, chaotic stories.</li>
+            <li>✨ How you pretend to be mad but can't hold it.</li>
+            <li>✨ Those looks you give me that make me lose control.</li>
+        </ul>
+        <button class="btn" onclick="nextSlide(6)">Gifts for You 🎁</button>
+    </div>
+
+    <div class="slide" id="slide6">
+        <h2>Love Coupons</h2>
+        <div class="coupon-grid">
+            <div class="coupon">🎟️ One Long Hug</div>
+            <div class="coupon">🎟️ Unlimited Kinderjoys</div>
+            <div class="coupon">🎟️ "Only Us" Date</div>
+            <div class="coupon">🎟️ Win any argument (1 Day)</div>
+        </div>
+        <button class="btn" onclick="nextSlide(7)">Final Question...</button>
+    </div>
+
+    <div class="slide" id="slide7">
+        <h2>Do you love me, Kunjoooo?</h2>
+        <div style="display: flex; gap: 20px;">
+            <button class="btn" onclick="finalCelebrate()">Yes!</button>
+            <button class="btn" onclick="finalCelebrate()">ABSOLUTELY!</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide8">
+        <h1>Happy Valentine's Day!</h1>
+        <p>You're my favorite person, Aleena.</p>
+        <div style="font-size: 3.5rem;">🌹❤️🌹</div>
+        <p style="font-family: 'Dancing Script'; font-size: 1.8rem; color: var(--primary-red);">Always Yours.</p>
+    </div>
+
+    <script>
+        const start = new Date(2025, 3, 15);
+        const diff = Math.ceil(Math.abs(new Date() - start) / (1000 * 60 * 60 * 24));
+        document.getElementById('day-counter').innerText = diff;
+
+        function nextSlide(num) {
+            const music = document.getElementById('bgMusic');
+            if(num === 2) {
+                music.play().catch(e => console.log("Audio blocked"));
+                setInterval(createHeart, 400);
+            }
+            document.querySelector('.slide.active').classList.replace('active', 'past');
+            document.getElementById('slide' + num).classList.add('active');
+        }
+
+        function correctQuiz() {
+            document.getElementById('quiz-msg').style.display = 'block';
+            document.getElementById('quiz-next').style.display = 'inline-block';
+            for(let i=0; i<20; i++) setTimeout(createHeart, i*100);
+        }
+
+        function finalCelebrate() {
+            for(let i=0; i<100; i++) setTimeout(createHeart, i * 15);
+            nextSlide(8);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+            heart.className = 'heart-float';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = (Math.random() * 30 + 10);
+            heart.style.fontSize = size + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            heart.style.animationDuration = (size < 20 ? '6s' : '3s');
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+    </script>
+</body>
+</html>
